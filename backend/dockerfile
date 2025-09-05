@@ -1,0 +1,20 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm install --omit=dev || npm install
+COPY . .
+ENV PORT=3000
+EXPOSE 3000
+CMD ["npm", "start"]
+# --- IGNORE ---
+# The backend URL is provided via environment variable in Kubernetes
+# The backend service is assumed to be accessible at http://backend:5000
+# Ensure that the backend service is running and accessible from the frontend
+# You can set the BACKEND_URL environment variable in your Kubernetes deployment
+# For example, in your deployment YAML:
+# env:
+# - name: BACKEND_URL
+#   value: "http://backend:5000"
+# Adjust the URL according to your backend service name and port
+# --- IGNORE ---
+    
